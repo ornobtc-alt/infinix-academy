@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d16">
+<meta name="description" content="INFINIX Academy - Free Cybersecurity and Technology Education by INFINIX IT.">
+<title>INFINIX Academy | Learn. Practice. Secure. Grow.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d16;color:#edf4fb;font-family:Arial,sans-serif;line-height:1.7}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263548}
+.logo{font-weight:900;letter-spacing:2px;font-size:17px}
+.logo span,h1 span{color:#8cf0b2}
+nav a{color:#c3d0dc;text-decoration:none;margin-left:20px;font-size:13px}
+.hero{padding:95px 9%;min-height:480px}
+.tag{color:#8cf0b2;letter-spacing:3px;font-size:11px}
+h1{font-size:clamp(43px,7vw,75px);line-height:1.12;margin:20px 0}
+.hero p{color:#9aaabd;max-width:530px}
+.btn{display:inline-block;background:#8cf0b2;color:#07130d;padding:13px 22px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:18px}
+.stats{margin:0 8%;padding:25px;border:1px solid #263548;border-radius:12px;display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px}
+.stats strong{display:block;color:#8cf0b2;font-size:25px;text-align:center}
+.stats small{color:#9aaabd}
+section.content{padding:85px 9%}
+h2{font-size:36px}
+.muted{color:#9aaabd}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.card{background:#111c2a;border:1px solid #263548;border-radius:12px;padding:22px}
+.card .icon{font-size:25px;color:#8cf0b2}
+.card h3{font-size:18px}
+.card p{font-size:13px;color:#9aaabd}
+.card button{background:transparent;border:1px solid #8cf0b2;color:#8cf0b2;padding:9px 13px;border-radius:6px}
+.feature{margin:20px 7%;padding:40px;background:linear-gradient(120deg,#12252b,#171b31);border:1px solid #31483e;border-radius:14px}
+.feature h2 span{color:#8cf0b2}
+footer{padding:35px 8%;border-top:1px solid #263548;color:#9aaabd;font-size:12px}
+dialog{background:#111c2a;color:white;border:1px solid #8cf0b2;border-radius:12px;max-width:450px}
+dialog p,dialog li{color:#b3c1ce}
+dialog button{padding:9px;background:#8cf0b2;border:0;border-radius:6px}
+@media(max-width:700px){header{padding:17px 5%}nav a{margin-left:8px;font-size:11px}.hero{padding:70px 7%}.grid{grid-template-columns:1fr}.stats{margin:0 5%}.content{padding:65px 7%}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">INFINIX <span>ACADEMY</span></div>
+<nav><a href="#courses">Courses</a><a href="#about">About</a></nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="tag">● OPEN LEARNING PLATFORM</div>
+<h1>Build skills.<br><span>Protect the future.</span></h1>
+<p>Learn cybersecurity and modern technology through free courses, practical learning and knowledge checks.</p>
+<a class="btn" href="#courses">Explore Courses ↗</a>
+<p>✓ Always Free　 ✓ English Learning　 ✓ Self-paced Education</p>
+</section>
+
+<div class="stats">
+<div><strong>100%</strong><small>Free Learning</small></div>
+<div><strong>0</strong><small>Subscription Fees</small></div>
+<div><strong>24/7</strong><small>Self-paced Access</small></div>
+</div>
+
+<section class="content" id="courses">
+<div class="tag">LEARNING PATHS</div>
+<h2>Explore Our Courses</h2>
+<p class="muted">Start learning technology and build your digital skills.</p>
+<div class="grid" id="courseGrid"></div>
+</section>
+
+<section class="feature" id="about">
+<div class="tag">OUR COMMITMENT</div>
+<h2>Knowledge should be<br><span>accessible to everyone.</span></h2>
+<p class="muted">INFINIX Academy is a free educational initiative by INFINIX IT. No subscriptions, premium tiers or hidden charges.</p>
+<p>✓ Free Courses</p>
+<p>✓ Free Quizzes</p>
+<p>✓ Free Practical Learning</p>
+<p>✓ Free Course Completion Certificates (planned)</p>
+</section>
+</main>
+
+<footer>
+<div class="logo">INFINIX <span>ACADEMY</span></div>
+<p>Learn. Practice. Secure. Grow.</p>
+<p>© <span id="year"></span> INFINIX Academy. By INFINIX IT.</p>
+</footer>
+
+<dialog id="courseDialog">
+<h3 id="courseTitle"></h3>
+<p id="courseDescription"></p>
+<p id="courseLessons"></p>
+<button onclick="document.getElementById('courseDialog').close()">Close</button>
+</dialog>
+
+<script>
+const courses=[
+["⬡","Cybersecurity Fundamentals","Understand digital security, threats, passwords and safe online practices.","4 Lessons"],
+["⌘","Ethical Hacking Essentials","Learn ethical hacking principles, legal boundaries and responsible security testing.","5 Lessons"],
+["◎","Computer Networking","Understand IP addresses, DNS, ports and how computer networks work.","4 Lessons"],
+["⌁","Python Programming","Start coding with Python through variables, conditions, loops and functions.","5 Lessons"],
+["</>","Web Development","Learn HTML, CSS and JavaScript to build modern websites.","5 Lessons"],
+["✳","Artificial Intelligence","Explore AI concepts, machine learning and responsible AI use.","4 Lessons"]
+];
+const grid=document.getElementById("courseGrid");
+courses.forEach((c,i)=>{
+const card=document.createElement("article");
+card.className="card";
+card.innerHTML=`<div class="icon">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p><p>${c[3]}</p><button type="button">View Course ↗</button>`;
+card.querySelector("button").onclick=()=>{
+document.getElementById("courseTitle").textContent=c[1];
+document.getElementById("courseDescription").textContent=c[2];
+document.getElementById("courseLessons").textContent="Course outline and full lessons will be added in the next development phase.";
+document.getElementById("courseDialog").showModal();
+};
+grid.appendChild(card);
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
